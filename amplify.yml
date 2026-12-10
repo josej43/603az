@@ -1,12 +1,18 @@
 version: 1
+
 frontend:
   phases:
     build:
       commands:
-        - echo "Publishing CivicPulse static site"
+        - echo "Building RoadWatch 2.0"
+        - test -f website/index.html
+        - test -f website/assets/js/config.js
+        - echo "RoadWatch build completed"
+
   artifacts:
     baseDirectory: website
     files:
       - '**/*'
+
   cache:
     paths: []
