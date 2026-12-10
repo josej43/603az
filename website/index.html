@@ -1,40 +1,543 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08111d"><meta name="description" content="CivicPulse — a modern infrastructure reporting and maintenance platform. Report issues, track progress and build better neighbourhoods.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://*.amazonaws.com https://*.amazonaws.com.cn; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <title>CivicPulse — Make your city better</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/config.js" defer></script>
-  <script src="assets/js/icons.js" defer></script>
-  <script src="assets/js/auth.js" defer></script>
-  <script src="assets/js/api.js" defer></script>
-  <script src="assets/js/utils.js" defer></script>
-  <script src="assets/js/content.js" defer></script>
-  <script src="assets/js/sections.js" defer></script>
-  <script src="assets/js/auth-ui.js" defer></script>
-  <script src="assets/js/reports-ui.js" defer></script>
-  <script src="assets/js/motion.js" defer></script>
-  <script src="assets/js/cinematic.js" defer></script>
-  <script src="assets/js/app.js" defer></script>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#060914">
+
+    <meta name="description"
+          content="RoadWatch — Intelligent infrastructure reporting and maintenance management.">
+
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+          script-src 'self';
+          style-src 'self';
+          img-src 'self' data: blob: https:;
+          connect-src 'self' https://*.amazonaws.com;
+          font-src 'self' data:;
+          object-src 'none';
+          base-uri 'self';
+          form-action 'self'">
+
+    <title>RoadWatch | Urban Intelligence Platform</title>
+
+    <link rel="icon"
+          href="assets/favicon.svg"
+          type="image/svg+xml">
+
+    <link rel="stylesheet"
+          href="assets/css/styles.css">
+
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/auth.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+
 </head>
+
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="intro" class="intro" aria-label="Loading CivicPulse">
-    <div class="intro-core"><div class="intro-orbit"></div><div class="intro-mark">C<span>·</span></div></div>
-    <div class="intro-kicker">INFRASTRUCTURE INTELLIGENCE // 2026</div><div class="intro-word">CIVIC<span>PULSE</span></div><div class="intro-sub">A BETTER CITY BEGINS WITH YOU</div>
-    <div class="intro-progress"><span></span></div><button class="intro-skip" id="skipIntro">Skip intro →</button>
-  </div>
-  <div class="ambient-orbs" aria-hidden="true"><span></span><span></span><span></span></div><div class="noise" aria-hidden="true"></div><div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-  <header class="site-header" id="header"><div class="header-inner">
-    <a href="#home" class="brand" data-nav="home" aria-label="CivicPulse home"><span class="brand-mark">C<span>·</span></span><span>CIVIC<span class="brand-accent">PULSE</span></span></a>
-    <nav class="desktop-nav" aria-label="Main navigation"><a href="#home" data-nav="home">Home</a><a href="#explore" data-nav="explore">Explore</a><a href="#report" data-nav="report">Report an issue</a><a href="#dashboard" data-nav="dashboard">My dashboard</a><a href="#about" data-nav="about">About</a><a href="#staff" data-nav="staff" hidden>Staff</a></nav>
-    <div class="header-actions"><span class="live-pill"><i></i> SYSTEM LIVE</span><button class="btn btn-ghost btn-sm" id="loginBtn">Sign in</button><button class="btn btn-primary btn-sm" id="joinBtn">Get started <span>↗</span></button><button class="icon-btn mobile-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span data-icon="menu"></span></button></div>
-  </div><nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation"><a href="#home" data-nav="home">Home</a><a href="#explore" data-nav="explore">Explore</a><a href="#report" data-nav="report">Report an issue</a><a href="#dashboard" data-nav="dashboard">My dashboard</a><a href="#staff" data-nav="staff" hidden>Staff workspace</a><a href="#about" data-nav="about">About</a><a href="#staff" data-nav="staff" hidden>Staff</a></nav></header>
-  <main id="main" tabindex="-1"><div id="view"></div></main>
-  <footer class="footer"><div class="container footer-grid"><div><a href="#home" class="brand footer-brand" data-nav="home"><span class="brand-mark">C<span>·</span></span> CIVIC<span class="brand-accent">PULSE</span></a><p>Better streets. Stronger communities.<br>Infrastructure reporting, reimagined.</p><span class="footer-tag">Built with AWS serverless technology</span></div><div><strong>PLATFORM</strong><a href="#report">Report an issue</a><a href="#dashboard">Track reports</a><a href="#explore">Explore</a></div><div><strong>INFORMATION</strong><a href="#about">About the platform</a><a href="#privacy">Privacy & data</a><a href="#terms">Terms of use</a><a href="#help">Help & support</a></div><div><strong>CONNECT</strong><p>Designed for citizens and infrastructure teams.</p><span class="footer-tag">Secure account access via Amazon Cognito</span></div></div><div class="container footer-bottom"><span>© <span id="year"></span> CivicPulse. Educational demonstration project.</span><span>Cloud-Based Infrastructure Reporting & Maintenance Management System</span></div></footer>
-  <div id="modalRoot"></div><div id="toastRoot" class="toast-root" role="status" aria-live="polite"></div>
-</body></html>
+
+    <div class="ambient-background" aria-hidden="true">
+        <div class="ambient-orb orb-one"></div>
+        <div class="ambient-orb orb-two"></div>
+        <div class="ambient-orb orb-three"></div>
+        <div class="background-grid"></div>
+    </div>
+
+    <div class="application">
+
+        <aside class="sidebar" id="sidebar">
+
+            <a class="brand" href="#home">
+                <div class="brand-logo">R</div>
+
+                <div>
+                    <strong>ROAD<span>WATCH</span></strong>
+                    <small>URBAN INTELLIGENCE</small>
+                </div>
+            </a>
+
+            <div class="workspace-label">
+                WORKSPACE
+            </div>
+
+            <nav class="navigation"
+                 aria-label="Main navigation">
+
+                <a href="#home" data-page="home">
+                    <span class="nav-icon">⌂</span>
+                    Overview
+                </a>
+
+                <a href="#explore" data-page="explore">
+                    <span class="nav-icon">◎</span>
+                    Explore
+                </a>
+
+                <a href="#report" data-page="report">
+                    <span class="nav-icon">＋</span>
+                    Report an issue
+                </a>
+
+                <a href="#dashboard" data-page="dashboard">
+                    <span class="nav-icon">▦</span>
+                    My dashboard
+                </a>
+
+                <a href="#analytics" data-page="analytics">
+                    <span class="nav-icon">▥</span>
+                    Analytics
+                </a>
+
+                <a href="#staff"
+                   data-page="staff"
+                   id="staffNavigation"
+                   hidden>
+                    <span class="nav-icon">◇</span>
+                    Authority workspace
+                </a>
+
+            </nav>
+
+            <div class="workspace-label">
+                PREFERENCES
+            </div>
+
+            <nav class="navigation"
+                 aria-label="Account navigation">
+
+                <a href="#account" data-page="account">
+                    <span class="nav-icon">⚙</span>
+                    Account settings
+                </a>
+
+                <a href="#about" data-page="about">
+                    <span class="nav-icon">ⓘ</span>
+                    About RoadWatch
+                </a>
+
+                <a href="#help" data-page="help">
+                    <span class="nav-icon">?</span>
+                    Help and support
+                </a>
+
+                <a href="#privacy" data-page="privacy">
+                    <span class="nav-icon">◇</span>
+                    Privacy
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="platform-card">
+                    <div class="platform-indicator"></div>
+
+                    <div>
+                        <strong>AWS Cloud Platform</strong>
+                        <small>Serverless infrastructure</small>
+                    </div>
+                </div>
+
+                <div class="sidebar-version">
+                    ROADWATCH / VERSION 2.0
+                </div>
+
+            </div>
+
+        </aside>
+
+        <div class="main-workspace">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button id="menuButton"
+                            class="icon-button"
+                            aria-label="Toggle navigation"
+                            aria-expanded="false">
+                        ☰
+                    </button>
+
+                    <div class="breadcrumb">
+                        Workspace
+                        <span>/</span>
+                        <strong id="pageTitle">Overview</strong>
+                    </div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <span class="prototype-badge">
+                        <span></span>
+                        CLOUD PROTOTYPE
+                    </span>
+
+                    <button id="loginButton"
+                            class="button button-secondary">
+                        Sign in
+                    </button>
+
+                    <button id="registerButton"
+                            class="button button-primary">
+                        Get started ↗
+                    </button>
+
+                    <button id="accountButton"
+                            class="account-button"
+                            aria-label="Account settings"
+                            hidden>
+                        <span id="accountInitial">R</span>
+                    </button>
+
+                    <button id="logoutButton"
+                            class="button button-secondary"
+                            hidden>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+            <main id="mainContent" tabindex="-1">
+
+                <section id="pageView"
+                         aria-label="Page content">
+
+                    <section class="hero glass-panel">
+
+                        <div class="hero-content">
+
+                            <div class="eyebrow">
+                                NEXT-GENERATION INFRASTRUCTURE
+                            </div>
+
+                            <h1>
+                                Better streets.
+                                <br>
+                                <span class="gradient-text">
+                                    Smarter cities.
+                                </span>
+                            </h1>
+
+                            <p>
+                                Report infrastructure issues,
+                                monitor maintenance progress and
+                                contribute to safer, more
+                                connected communities.
+                            </p>
+
+                            <div class="hero-actions">
+
+                                <a href="#report"
+                                   class="button button-primary">
+                                    Report an issue ↗
+                                </a>
+
+                                <a href="#dashboard"
+                                   class="button button-secondary">
+                                    Open dashboard
+                                </a>
+
+                            </div>
+
+                            <div class="hero-caption">
+                                Powered by AWS serverless technology
+                            </div>
+
+                        </div>
+
+                        <div class="city-visual"
+                             aria-hidden="true">
+
+                            <div class="city-orbit orbit-outer"></div>
+                            <div class="city-orbit orbit-inner"></div>
+
+                            <svg viewBox="0 0 600 480"
+                                 class="city-illustration">
+
+                                <defs>
+
+                                    <linearGradient id="buildingFront"
+                                                    x1="0" y1="0"
+                                                    x2="0" y2="1">
+
+                                        <stop offset="0%"
+                                              stop-color="#254d75"/>
+
+                                        <stop offset="100%"
+                                              stop-color="#10192f"/>
+
+                                    </linearGradient>
+
+                                    <linearGradient id="buildingSide">
+
+                                        <stop offset="0%"
+                                              stop-color="#172c48"/>
+
+                                        <stop offset="100%"
+                                              stop-color="#0b1225"/>
+
+                                    </linearGradient>
+
+                                    <linearGradient id="cityBase">
+
+                                        <stop offset="0%"
+                                              stop-color="#1d3455"/>
+
+                                        <stop offset="100%"
+                                              stop-color="#11172d"/>
+
+                                    </linearGradient>
+
+                                </defs>
+
+                                <polygon
+                                    points="300,170 550,310 300,450 50,310"
+                                    fill="url(#cityBase)"
+                                    stroke="#38bdf8"
+                                    stroke-width="2"/>
+
+                                <g stroke="#38bdf8"
+                                   stroke-width="1"
+                                   opacity=".3">
+
+                                    <path d="M100 282 L350 422"/>
+                                    <path d="M150 254 L400 394"/>
+                                    <path d="M200 226 L450 366"/>
+                                    <path d="M250 198 L500 338"/>
+
+                                    <path d="M100 338 L350 198"/>
+                                    <path d="M150 366 L400 226"/>
+                                    <path d="M200 394 L450 254"/>
+                                    <path d="M250 422 L500 282"/>
+
+                                </g>
+
+                                <g class="city-building">
+
+                                    <polygon
+                                        points="200,130 260,95 320,130 260,165"
+                                        fill="#4387ad"/>
+
+                                    <polygon
+                                        points="200,130 260,165 260,330 200,295"
+                                        fill="url(#buildingFront)"/>
+
+                                    <polygon
+                                        points="260,165 320,130 320,295 260,330"
+                                        fill="url(#buildingSide)"/>
+
+                                    <g fill="#67e8f9">
+
+                                        <path d="M215 160 L230 169 V183 L215 174Z"/>
+                                        <path d="M215 195 L230 204 V218 L215 209Z"/>
+                                        <path d="M215 230 L230 239 V253 L215 244Z"/>
+                                        <path d="M215 265 L230 274 V288 L215 279Z"/>
+
+                                    </g>
+
+                                </g>
+
+                                <g class="city-building">
+
+                                    <polygon
+                                        points="335,180 390,148 445,180 390,212"
+                                        fill="#7166c7"/>
+
+                                    <polygon
+                                        points="335,180 390,212 390,345 335,313"
+                                        fill="#343063"/>
+
+                                    <polygon
+                                        points="390,212 445,180 445,313 390,345"
+                                        fill="#191c42"/>
+
+                                    <g fill="#c4b5fd">
+
+                                        <path d="M350 205 L365 214 V228 L350 219Z"/>
+                                        <path d="M350 240 L365 249 V263 L350 254Z"/>
+                                        <path d="M350 275 L365 284 V298 L350 289Z"/>
+
+                                    </g>
+
+                                </g>
+
+                                <g class="city-building">
+
+                                    <polygon
+                                        points="110,240 155,214 200,240 155,266"
+                                        fill="#377b94"/>
+
+                                    <polygon
+                                        points="110,240 155,266 155,335 110,309"
+                                        fill="#1c4358"/>
+
+                                    <polygon
+                                        points="155,266 200,240 200,309 155,335"
+                                        fill="#102c40"/>
+
+                                </g>
+
+                                <g fill="none"
+                                   stroke="#22d3ee"
+                                   stroke-width="2">
+
+                                    <path d="M260 95 V55 H140"/>
+                                    <path d="M390 148 V105 H510"/>
+                                    <path d="M155 214 V180 H70"/>
+
+                                </g>
+
+                                <g class="city-nodes"
+                                   fill="#22d3ee">
+
+                                    <circle cx="140" cy="55" r="5"/>
+                                    <circle cx="510" cy="105" r="5"/>
+                                    <circle cx="70" cy="180" r="5"/>
+                                    <circle cx="300" cy="410" r="6"/>
+
+                                </g>
+
+                            </svg>
+
+                            <div class="floating-label label-one">
+                                <span>◎</span>
+                                Infrastructure monitoring
+                            </div>
+
+                            <div class="floating-label label-two">
+                                <span>◇</span>
+                                Secure cloud reporting
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <section class="feature-section">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="eyebrow">
+                                    CONNECTED WORKSPACE
+                                </span>
+
+                                <h2>Everything in one place.</h2>
+                            </div>
+
+                        </div>
+
+                        <div class="feature-grid">
+
+                            <a href="#report"
+                               class="feature-card glass-panel tilt-card">
+
+                                <span class="feature-icon">＋</span>
+
+                                <h3>Report infrastructure</h3>
+
+                                <p>
+                                    Submit issues with photographs,
+                                    location and priority information.
+                                </p>
+
+                                <span class="card-link">
+                                    Create report ↗
+                                </span>
+
+                            </a>
+
+                            <a href="#dashboard"
+                               class="feature-card glass-panel tilt-card">
+
+                                <span class="feature-icon">▦</span>
+
+                                <h3>Track progress</h3>
+
+                                <p>
+                                    Follow maintenance updates
+                                    through your personal dashboard.
+                                </p>
+
+                                <span class="card-link">
+                                    View dashboard ↗
+                                </span>
+
+                            </a>
+
+                            <a href="#analytics"
+                               class="feature-card glass-panel tilt-card">
+
+                                <span class="feature-icon">▥</span>
+
+                                <h3>Infrastructure insights</h3>
+
+                                <p>
+                                    Explore report categories,
+                                    priorities and resolution statistics.
+                                </p>
+
+                                <span class="card-link">
+                                    Explore analytics ↗
+                                </span>
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </section>
+
+            </main>
+
+            <footer class="workspace-footer">
+
+                <span>
+                    © RoadWatch — Educational cloud project
+                </span>
+
+                <span>
+                    Infrastructure · Innovation · Sustainability
+                </span>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+    <dialog id="authDialog" class="auth-dialog">
+
+        <div class="dialog-header">
+
+            <div class="brand-logo">R</div>
+
+            <button id="closeAuthDialog"
+                    class="icon-button"
+                    aria-label="Close authentication">
+                ×
+            </button>
+
+        </div>
+
+        <div id="authContent"></div>
+
+    </dialog>
+
+    <div id="toastContainer"
+         class="toast-container"
+         role="status"
+         aria-live="polite">
+    </div>
+
+</body>
+</html>
